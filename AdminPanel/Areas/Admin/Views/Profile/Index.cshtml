@@ -1,0 +1,154 @@
+﻿@using AdminPanel.Models.Entities
+@model Profile
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
+        <div class="flex-grow-1 d-flex align-items-center justify-content-between">
+            <h4 class="fs-18 fw-semibold m-0">Profil Düzenle</h4>
+        </div>
+    </div>
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Success"]</div>
+                }
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <form asp-area="Admin"
+                      asp-controller="Profile"
+                      asp-action="Index"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="ProfileId" value="@Model.ProfileId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Ad Soyad</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Ad Soyad"
+                               name="ProfileName"
+                               value="@Model.ProfileName" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Konum</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Konum"
+                               name="ProfileLocation"
+                               value="@Model.ProfileLocation" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Projeler</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Projeler"
+                               name="ProfileProjects"
+                               value="@Model.ProfileProjects" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profil Mail</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Profil Mail"
+                               name="ProfileMail"
+                               value="@Model.ProfileMail" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profil Telefon</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Profil Telefon"
+                               name="ProfilePhone"
+                               value="@Model.ProfilePhone" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profil Sosyal Medya</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Profil Sosyal Medya"
+                               name="ProfileSocialMedia"
+                               value="@Model.ProfileSocialMedia" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profil Sosyal Medya 2</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Profil Sosyal Medya 2"
+                               name="ProfileSocialMedia2"
+                               value="@Model.ProfileSocialMedia2" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profil Sosyal Medya 3</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Profil Sosyal Medya 3"
+                               name="ProfileSocialMedia3"
+                               value="@Model.ProfileSocialMedia3" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profil Sosyal Medya 4</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Profil Sosyal Medya 4"
+                               name="ProfileSocialMedia4"
+                               value="@Model.ProfileSocialMedia4" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profil Açıklaması</label>
+                        <textarea class="form-control"
+                                  placeholder="Profil Açıklaması"
+                                  name="ProfileDescription"
+                                  rows="5">@Model.ProfileDescription</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profil Hakımızda Açıklaması</label>
+                        <textarea class="form-control"
+                                  placeholder="Profil Hakımızda Açıklaması"
+                                  name="ProfileAbout"
+                                  rows="5">@Model.ProfileAbout</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="formFile" class="form-label">Profil Görseli</label>
+                        @if (!string.IsNullOrEmpty(Model.ProfileImage))
+                        {
+                            <div class="mb-2">
+                                <img src="~/@Model.ProfileImage" width="150" class="img-thumbnail" alt="Mevcut Görsel" />
+                            </div>
+                        }
+                        <input class="form-control" type="file" id="formFile" name="ProfileImage" />
+                        <small class="text-muted">Resmi değiştirmek istemiyorsanız boş bırakın.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Düzenle</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

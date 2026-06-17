@@ -1,0 +1,94 @@
+﻿@using AdminPanel.Models.Entities
+@model Settings
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
+        <div class="flex-grow-1 d-flex align-items-center justify-content-between">
+            <h4 class="fs-18 fw-semibold m-0">Ayarlar Düzenle</h4>
+        </div>
+    </div>
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["SuccessSettings"] != null)
+                {
+                    <div class="alert alert-success">@TempData["SuccessSettings"]</div>
+                }
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <form asp-area="Admin"
+                      asp-controller="Settings"
+                      asp-action="Index"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="SettingsId" value="@Model.SettingsId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Site Başlığı</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Site Başlığı"
+                               name="SiteTitle"
+                               value="@Model.SiteTitle" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Site Anahtar Kelimeleri</label>
+                        <textarea class="form-control"
+                                  placeholder="Site Anahtar Kelimeleri"
+                                  name="SiteKeywords"
+                                  rows="5">@Model.SiteKeywords</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Site Açıklaması</label>
+                        <textarea class="form-control"
+                                  placeholder="Site Açıklaması"
+                                  name="SiteDescription"
+                                  rows="5">@Model.SiteDescription</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="formFile" class="form-label">Site Favicon</label>
+                        @if (!string.IsNullOrEmpty(Model.SiteFavicon))
+                        {
+                            <div class="mb-2">
+                                <img src="~/@Model.SiteFavicon" width="150" class="img-thumbnail" alt="Mevcut Görsel" />
+                            </div>
+                        }
+                        <input class="form-control" type="file" id="formFile" name="SiteFavicon" />
+                        <small class="text-muted">Favicon değiştirmek istemiyorsanız boş bırakın.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="formFile" class="form-label">Site Logosu</label>
+                        @if (!string.IsNullOrEmpty(Model.SiteLogo))
+                        {
+                            <div class="mb-2">
+                                <img src="~/@Model.SiteLogo" width="150" class="img-thumbnail" alt="Mevcut Görsel" />
+                            </div>
+                        }
+                        <input class="form-control" type="file" id="formFile" name="SiteLogo" />
+                        <small class="text-muted">Resmi değiştirmek istemiyorsanız boş bırakın.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Düzenle</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

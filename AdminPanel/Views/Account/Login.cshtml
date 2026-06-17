@@ -1,0 +1,108 @@
+﻿@{
+    Layout = null;
+}
+
+@using AdminPanel.Models.ViewModel
+@model LoginViewModel
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+            body {
+                background: #f0f2f5;
+                height: 100vh;
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 420px;
+                margin: auto;
+                margin-top: 8%;
+                padding: 30px;
+                border-radius: 12px;
+                background: white;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            }
+
+            .login-title {
+                text-align: center;
+                margin-bottom: 25px;
+                font-weight: 600;
+                font-size: 26px;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="login-title">Admin Giriş</div>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label">
+                    Kullanıcı Adı
+                </label>
+
+                <input asp-for="Username"
+                       class="form-control"
+                       placeholder="Kullanıcı Adı" />
+
+                <span asp-validation-for="Username"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">
+                    Şifre
+                </label>
+
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       placeholder="******" />
+
+                <span asp-validation-for="Password"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="RememberMe"
+                       class="form-check-input" />
+
+                <label asp-for="RememberMe"
+                       class="form-check-label">
+                    Beni Hatırla
+                </label>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <button type="submit"
+                    class="btn btn-primary w-100 mt-2">
+                Giriş Yap
+            </button>
+
+        </form>
+    </div>
+</body>
+</html>

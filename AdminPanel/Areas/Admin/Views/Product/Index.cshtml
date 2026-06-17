@@ -1,0 +1,66 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model List<AdminPanel.Models.Entities.Product>
+
+<div class="container-fluid">
+    <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
+        <div class="flex-grow-1 d-flex align-items-center justify-content-between">
+            <h4 class="fs-18 fw-semibold m-0">Ürün Listesi</h4>
+            <a href="/Admin/Product/Create">
+                <button type="button" class="btn btn-primary">
+                    Ekle
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body mt-5 mb-5">
+        <div class="table-responsive table-card mt-0">
+            <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                <thead class="text-muted table-light">
+                    <tr>
+                        <th scope="col" class="cursor-pointer">Sıra</th>
+                        <th scope="col" class="cursor-pointer">Başlık</th>
+                        <th scope="col" class="cursor-pointer">Kategori Başlığı</th>
+                        <th scope="col" class="cursor-pointer">Resim</th>
+                        <th scope="col" class="cursor-pointer">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @item.ProductId
+                            </td>
+                            <td>@item.ProductName</td>
+                            <td>@item.Category?.CategoryName</td>
+                            <td>
+                                <img src="/@item.ProductImage" alt="Product Image" class="img-fluid" style="width:100px;object-fit:contain" />
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-start gap-1">
+                                    <a aria-label="anchor" href="/Admin/Product/Edit/@item.ProductId"
+                                       class="btn btn-icon btn-sm bg-primary-subtle me-1"
+                                       data-bs-toggle="tooltip"
+                                       data-bs-original-title="Edit">
+                                        <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
+                                    </a>
+                                    <a aria-label="anchor" href="/Admin/Product/Delete/@item.ProductId"
+                                       class="btn btn-icon btn-sm bg-danger-subtle"
+                                       data-bs-toggle="tooltip"
+                                       data-bs-original-title="Delete"
+                                       onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?');">
+                                        <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

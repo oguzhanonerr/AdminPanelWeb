@@ -1,0 +1,71 @@
+﻿@using AdminPanel.Models.Entities
+@model Album
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
+        <div class="flex-grow-1 d-flex align-items-center justify-content-between">
+            <h4 class="fs-18 fw-semibold m-0">Albümler Düzenle</h4>
+            <a href="/Admin/Album">
+                <button type="button" class="btn btn-danger">
+                    Geriye Dön
+                </button>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Success"]</div>
+                }
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <form asp-area="Admin"
+                      asp-controller="Album"
+                      asp-action="Edit"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="AlbumId" value="@Model.AlbumId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Albüm Başlığı</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Albüm Başlığı"
+                               name="AlbumTitle"
+                               value="@Model.AlbumTitle" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="formFile" class="form-label">Albüm Görseli</label>
+                        @if (!string.IsNullOrEmpty(Model.AlbumImage))
+                        {
+                            <div class="mb-2">
+                                <img src="~/@Model.AlbumImage" width="150" class="img-thumbnail" alt="Mevcut Görsel" />
+                            </div>
+                        }
+                        <input class="form-control" type="file" id="formFile" name="AlbumImage" />
+                        <small class="text-muted">Resmi değiştirmek istemiyorsanız boş bırakın.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Düzenle</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
